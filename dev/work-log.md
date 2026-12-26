@@ -1,0 +1,14 @@
+# Folio Pulse Ecosystem — Project Work Log
+
+High-level cross-repo milestone log. Detailed code-level logs live in each implementation repository's own `dev/work-log.md`.
+
+## 2026-12-26 — Milestone 0: Multi-Platform & LAN-Only Sync Architecture (`folio-pulse-docs`)
+
+### Summary
+- Bootstrapped [`folio-pulse-docs`](../README.md) as the central documentation repository for the Folio Pulse ecosystem (`folio-pulse-docs`, `folio-pulse`, `folio-pulse-android`).
+- Locked in core architectural decisions:
+  - **3-repo topology**: `folio-pulse-docs`, `folio-pulse` (Cargo workspace: `folio-pulse-core`, `folio-pulse-uniffi`, `folio-pulse-desktop`), and `folio-pulse-android` (Kotlin + Jetpack Compose).
+  - **Shared Rust core via UniFFI** ([ADR 0001](../docs/adr/0001-shared-rust-core-uniffi.md)) for zero drift in EUR math, DCA scheduling, SQLite storage, market providers, and sync logic.
+  - **Strictly LAN-only bidirectional sync** ([ADR 0002](../docs/adr/0002-lan-only-mtls-sync.md) & [Sync Protocol v1](../docs/sync-protocol.md)): `LanGuard` enforcing RFC 1918/ULA/link-local IPs + Android `TRANSPORT_WIFI` guard, mDNS discovery (`_foliopulse._tcp.local.`), one-time QR pairing with pinned mTLS 1.3 Ed25519 certs, UUIDv7 + HLC + tombstone delta sync, price cache merging, and opt-in API key transfer during pairing.
+  - **Android Companion MVP scope** ([Android App Spec](../docs/android-app.md)): Full portfolio visibility, live EUR price refresh when online, quick purchase entry, 1-click DCA logging, and automatic foreground LAN sync on home Wi-Fi.
+- Published cross-repo phased roadmap (`dev/roadmap.md`) and cross-repo agent guidelines (`AGENTS.md`).
