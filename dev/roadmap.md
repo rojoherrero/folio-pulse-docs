@@ -10,12 +10,12 @@ High-level delivery plan across [`folio-pulse-docs`](../README.md), `folio-pulse
 - [x] Specify LAN-only bidirectional sync protocol v1 (`docs/sync-protocol.md`, ADR 0002).
 - [x] Specify Android companion UX scope & privacy posture (`docs/android-app.md`).
 
-## Milestone 1 — Cargo Workspace & Shared Core Extraction (`folio-pulse`)
-- Convert `folio-pulse` into a Cargo workspace:
-  - `crates/folio-pulse-core` (domain, ports, sqlite, market providers, portfolio service)
+## Milestone 1 — Cargo Workspace & Shared Core Extraction (`folio-pulse`) — **Done**
+- [x] Convert `folio-pulse` into a Cargo workspace:
+  - `crates/folio-pulse-core` (domain, ports, sqlite, market providers, portfolio service, `bootstrap.rs`)
   - `crates/folio-pulse-desktop` (eframe/egui UI, worker, native file dialogs)
-- Zero behavior regressions on Desktop (`cargo test`, `cargo clippy --all-targets -- -D warnings`, `cargo build`).
-- Keep existing `~/.local/share/folio-pulse/folio_pulse.db` path and UX unchanged.
+- [x] Zero behavior regressions on Desktop (`cargo test --workspace`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo build --workspace`).
+- [x] Keep existing `~/.local/share/folio-pulse/folio_pulse.db` path and UX unchanged.
 
 ## Milestone 2 — Sync-Ready SQLite Schema & Sync Engine (`folio-pulse-core`)
 - Additive SQLite migration: `sync_id` (UUIDv7 on transactions), `updated_hlc`, `deleted_hlc` tombstones, `origin_device_id`, `sync_identity`, and `sync_peers`.
