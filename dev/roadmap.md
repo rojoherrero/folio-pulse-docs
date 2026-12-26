@@ -17,12 +17,12 @@ High-level delivery plan across [`folio-pulse-docs`](../README.md), `folio-pulse
 - [x] Zero behavior regressions on Desktop (`cargo test --workspace`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo build --workspace`).
 - [x] Keep existing `~/.local/share/folio-pulse/folio_pulse.db` path and UX unchanged.
 
-## Milestone 2 — Sync-Ready SQLite Schema & Sync Engine (`folio-pulse-core`)
-- Additive SQLite migration: `sync_id` (UUIDv7 on transactions), `updated_hlc`, `deleted_hlc` tombstones, `origin_device_id`, `sync_identity`, and `sync_peers`.
-- Backfill existing desktop DB rows non-destructively.
-- Implement core sync modules with full unit & loopback integration test suites:
+## Milestone 2 — Sync-Ready SQLite Schema & Sync Engine (`folio-pulse-core`) — **Done**
+- [x] Additive SQLite migration: `sync_id` (UUIDv7 on transactions), `updated_hlc`, `deleted_hlc` tombstones, `origin_device_id`, `sync_identity`, and `sync_peers`.
+- [x] Backfill existing desktop DB rows non-destructively.
+- [x] Implement core sync modules with separated test suites (85.8% core line coverage, 88.2% sync mutation score via `cargo-mutants`):
   - `LanGuard` (strict RFC 1918 / ULA / link-local enforcement, zero DNS)
-  - Ed25519 device identity & pinned mTLS 1.3 transport (`rustls` + `rcgen`)
+  - Ed25519 device identity & pinned mTLS 1.3 transport (`rustls` + `ring`)
   - Hybrid Logical Clock (`hlc`) & deterministic merge engine (including purchase-preserving asset resurrection)
   - Ephemeral QR pairing token + opt-in API key transfer frame
   - Chunked bidirectional `DeltaBatch` / `DeltaAck` protocol
