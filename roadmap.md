@@ -1,14 +1,14 @@
 # Folio Pulse — Cross-Repo Roadmap
 
-High-level delivery plan across [`folio-pulse-docs`](../README.md), `folio-pulse`, and `folio-pulse-android`. Concrete, repo-specific coding checklists belong in each target repo's own `dev/` directory when that milestone begins.
+High-level delivery plan across [`folio-pulse-docs`](README.md), `folio-pulse`, and `folio-pulse-android`. Active repo-specific coding checklists live in each target repo's gitignored `plan/` directory while that milestone is in progress.
 
 ---
 
 ## Milestone 0 — Architecture & Protocol Specification (`folio-pulse-docs`) — **Done**
 - [x] Define 3-repo topology (`folio-pulse-docs`, `folio-pulse` workspace, `folio-pulse-android`).
-- [x] Specify shared Rust core + UniFFI boundary (`docs/architecture.md`, ADR 0001).
-- [x] Specify LAN-only bidirectional sync protocol v1 (`docs/sync-protocol.md`, ADR 0002).
-- [x] Specify Android companion UX scope & privacy posture (`docs/android-app.md`).
+- [x] Specify shared Rust core + UniFFI boundary (`architecture.md`, ADR 0001).
+- [x] Specify LAN-only bidirectional sync protocol v1 (`sync-protocol.md`, ADR 0002).
+- [x] Specify Android companion UX scope & privacy posture (`android-app.md`).
 
 ## Milestone 1 — Cargo Workspace & Shared Core Extraction (`folio-pulse`) — **Done**
 - [x] Convert `folio-pulse` into a Cargo workspace:
@@ -27,12 +27,12 @@ High-level delivery plan across [`folio-pulse-docs`](../README.md), `folio-pulse
   - Ephemeral QR pairing token + opt-in API key transfer frame
   - Chunked bidirectional `DeltaBatch` / `DeltaAck` protocol
 
-## Milestone 3 — Desktop LAN Sync & QR Pairing UI (`folio-pulse-desktop`)
-- Add Desktop mDNS advertisement (`_foliopulse._tcp.local.` via `mdns-sd`) and background mTLS LAN listener.
-- Add **Sync & Devices** modal / panel on Desktop:
-  - **Pair Android Device** view rendering live QR code (120s TTL) + opt-in *"Include API keys during pairing"* checkbox.
-  - Paired devices list with last-sync timestamp, manual **Sync Status**, and **Revoke Device** control.
-- Live UI refresh when incoming LAN sync from Android adds new purchases or updates quotes.
+## Milestone 3 — Desktop LAN Sync & QR Pairing UI (`folio-pulse-desktop`) — **Done**
+- [x] Add Desktop mDNS advertisement & browsing (`_foliopulse._tcp.local.` via `mdns-sd`) and background mTLS LAN listener with Linux multi-NIC `StrictLanOnly` interface detection (`if-addrs` + `/proc/net/route`).
+- [x] Add **LAN Sync & Devices** modal on Desktop (top-bar status pill):
+  - **Pair Device** tab with explicit **Generate Pairing QR** (120s TTL, crisp `qrcode` texture), opt-in *"Include API keys during pairing"* checkbox, **Copy Pairing URI**, and **Connect to another Desktop (Paste URI)** foldout.
+  - **Devices & Status** tab with Enable/Disable toggle, editable device name, interface/port selector, paired devices list with mDNS online status, manual **Sync Now** (+ **IP…** override), two-step **Revoke**, and collapsible **Revoked Devices** with **Forget**.
+- [x] Live SQLite UI refresh via `SyncServerEvent` observer when incoming LAN sync adds new purchases or updates quotes.
 
 ## Milestone 4 — UniFFI Bridge & Android Cross-Compilation (`folio-pulse-uniffi`)
 - Create `crates/folio-pulse-uniffi` with coarse-grained `FolioPulseCore` facade (Dashboard snapshot, Transactions, Quick Purchase, 1-click DCA log, Market Refresh, QR Pair, LAN Sync).

@@ -65,7 +65,8 @@ folio-pulse/
 │           ├── worker.rs              # Background command/event worker + egui repaint wakeups
 │           ├── discovery.rs           # Desktop mDNS advertisement & browsing (mdns-sd)
 │           └── ui/                    # Existing egui views/components + Pair/Sync modal
-└── dev/
+├── CHANGELOG.md
+└── plan/                              # Gitignored active implementation plans
 ```
 
 ### Dependency Inversion & Platform Boundaries
