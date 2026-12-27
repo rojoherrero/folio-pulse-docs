@@ -106,7 +106,7 @@ All changes to `~/.local/share/folio-pulse/folio_pulse.db` are strictly additive
 
 | Table | Added Columns / Changes | Sync Key | Deletion Strategy |
 |---|---|---|---|
-| `assets` | `updated_hlc TEXT`, `deleted_hlc TEXT`, `origin_device_id TEXT` | `id` (ISIN or crypto symbol) | Soft-delete tombstone (`deleted_hlc`) |
+| `assets` | `updated_hlc TEXT`, `deleted_hlc TEXT`, `origin_device_id TEXT` | `id` (ISIN or `BTC`) | Soft-delete tombstone (`deleted_hlc`) |
 | `transactions` | `sync_id TEXT UNIQUE` (UUIDv7), `updated_hlc TEXT`, `deleted_hlc TEXT`, `origin_device_id TEXT` | `sync_id` (UUIDv7) | Soft-delete tombstone (`deleted_hlc`) |
 | `dca_plans` | `updated_hlc TEXT`, `deleted_hlc TEXT`, `origin_device_id TEXT` | `asset_id` | Soft-delete tombstone (`deleted_hlc`) |
 | `price_history` | *(none — uses existing `fetched_at`)* | `(asset_id, date)` | No tombstones; newest `fetched_at` wins |

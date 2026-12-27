@@ -35,3 +35,10 @@ High-level cross-repo milestone changelog. Detailed code-level release notes liv
   - Added top-bar **LAN Sync** status pill and **LAN Sync & Devices** modal (**Devices & Status** with enable toggle, interface/port settings, paired devices, mDNS online indicator, manual **Sync Now** / **IP…** override, two-step **Revoke**, collapsible **Revoked Devices** with **Forget**; **Pair Device** with explicit **Generate Pairing QR**, opt-in API-key checkbox, live 120s countdown, immediate disarm on close/tab switch, **Copy Pairing URI**, and **Connect to another Desktop** URI foldout).
   - Wired `SyncServerEvent` live SQLite dashboard reloads on incoming LAN sync without unexpected internet API calls.
 - Verified with **52 tests passing**, **0 clippy warnings**, **85.87% core line coverage**, and max non-test file **327 LOC** (≤ 350 LOC).
+
+## 2026-12-27 — Scope Refinement: Bitcoin-Only Support (`folio-pulse`, `folio-pulse-docs`)
+
+### Summary
+- Refined the Folio Pulse ecosystem scope to **Bitcoin (`BTC`) only** alongside European UCITS ETFs and ETCs across `folio-pulse`, `folio-pulse-docs`, and repository metadata.
+- Removed altcoin support and CoinGecko multi-coin search while retaining **CoinGecko** (`bitcoin` → `EUR`) for live and historical `BTC/EUR` pricing.
+- Preserved full backwards compatibility in SQLite storage and LAN sync protocol `v1` (without bumping `protocol_version`): existing schema columns (such as `coingecko_id`), opt-in CoinGecko API key transfer during QR pairing, and legacy `CRYPTO` rows continue to read cleanly.

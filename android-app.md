@@ -36,7 +36,7 @@ The Android app is a native, fast, privacy-first **companion** to the Linux desk
 ### Deliberately Desktop-Only in v1 (Future-Compatible)
 
 Full portfolio administration stays on Linux Desktop to keep the mobile UX focused and low-friction:
-- Adding new assets (ISIN / CoinGecko search) & editing/deleting existing assets
+- Adding new assets (ISIN / Bitcoin) & editing/deleting existing assets
 - Creating, editing, or deleting DCA schedules
 - Editing or deleting historical transactions
 - CSV import / export and column mapping

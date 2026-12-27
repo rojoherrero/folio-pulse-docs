@@ -96,14 +96,14 @@ flowchart LR
     Internet(("Public Internet\nMarket Price APIs Only"))
     HomeLAN(("Home Wi-Fi LAN\nRFC 1918 / ULA / Link-Local"))
 
-    MarketAdapter -- "Public ticker / ISIN / crypto ID only\n(NO holdings, NO quantities, NO user data)" --> Internet
+    MarketAdapter -- "Public ticker / ISIN / Bitcoin (`bitcoin`) only\n(NO holdings, NO quantities, NO user data)" --> Internet
     PortfolioDB <--> SyncEngine
     SyncEngine <-- "Encrypted mTLS 1.3\nBlocked on WAN / Cellular" --> HomeLAN
 ```
 
 | Path | Allowed Destinations | Data Transmitted | Blocked By |
 |---|---|---|---|
-| **Market Data** | Eulerpool, CoinGecko, OpenFIGI HTTPS APIs | Public ISINs, crypto IDs, date ranges, API key header | Never sends quantities, transactions, EUR invested, DCA plans, or peer IDs |
+| **Market Data** | Eulerpool, CoinGecko, OpenFIGI HTTPS APIs | Public ISINs, tickers, `bitcoin`, date ranges, API key header | Never sends quantities, transactions, EUR invested, DCA plans, or peer IDs |
 | **Portfolio Sync** | Paired peer on same private LAN subnet (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, `fc00::/7`, `fe80::/10`) | Encrypted portfolio deltas, tombstones, price cache, opt-in pairing API keys | `LanGuard` (rejects public IPs & DNS lookups), Android `TRANSPORT_WIFI` check, mTLS 1.3 pinned peer cert verification |
 
 ---
