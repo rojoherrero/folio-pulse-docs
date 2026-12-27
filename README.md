@@ -16,7 +16,7 @@ All repositories sit side by side under `folio-pulse-project/`:
 
 | Repository | Role | Tech Stack |
 |---|---|---|
-| [`folio-pulse-docs`](.) | Project-wide architecture, sync protocol spec, mobile UX spec, ADRs, roadmap, high-level work log | Markdown + Mermaid |
+| [`folio-pulse-docs`](.) | Project-wide architecture, sync protocol spec, mobile UX spec, ADRs, roadmap, cross-repo changelog | Markdown + Mermaid |
 | `folio-pulse` | Cargo workspace: `folio-pulse-core` (shared core + sync), `folio-pulse-uniffi` (Android FFI bindings), `folio-pulse-desktop` (Linux desktop app) | Rust, `eframe`/`egui`, `rusqlite`, `rustls`, `uniffi` |
 | `folio-pulse-android` | Native Android companion app (portfolio viewing + quick buy / 1-click DCA + LAN sync) | Kotlin, Jetpack Compose, Material 3, UniFFI (`.so`) |
 
@@ -31,4 +31,4 @@ All repositories sit side by side under `folio-pulse-project/`:
   - [ADR 0002 — Strictly LAN-Only Bidirectional Sync (mDNS + QR + mTLS 1.3 + HLC)](adr/0002-lan-only-mtls-sync.md)
 - **Planning & History**:
   - [Cross-Repo Roadmap](roadmap.md)
-  - [Project Work Log](work-log.md)
+  - [Cross-Repo Changelog](CHANGELOG.md)

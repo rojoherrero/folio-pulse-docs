@@ -5,7 +5,7 @@ This repository holds **cross-repo documentation** for the Folio Pulse ecosystem
 ## Repository Boundaries
 
 - **`folio-pulse-docs/`** (this repo — flat documentation root + `adr/`):
-  - Root Markdown files — Durable system architecture (`architecture.md`), protocol specifications (`sync-protocol.md`), mobile UX specs (`android-app.md`), market data API reference (`market-data-apis.md`), cross-repo roadmap (`roadmap.md`), and high-level milestone log (`work-log.md`).
+  - Root Markdown files — Durable system architecture (`architecture.md`), protocol specifications (`sync-protocol.md`), mobile UX specs (`android-app.md`), market data API reference (`market-data-apis.md`), cross-repo roadmap (`roadmap.md`), and cross-repo changelog (`CHANGELOG.md`).
   - `adr/` — Numbered Architectural Decision Records.
 - **`folio-pulse/`**:
   - Rust workspace (`folio-pulse-core`, `folio-pulse-uniffi`, `folio-pulse-desktop`).

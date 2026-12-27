@@ -1,6 +1,6 @@
-# Folio Pulse Ecosystem — Project Work Log
+# Folio Pulse Ecosystem — Changelog
 
-High-level cross-repo milestone log. Detailed code-level release notes live in each implementation repository's root `CHANGELOG.md`.
+High-level cross-repo milestone changelog. Detailed code-level release notes live in each implementation repository's root `CHANGELOG.md`.
 
 ## 2026-12-26 — Milestone 0: Multi-Platform & LAN-Only Sync Architecture (`folio-pulse-docs`)
 
