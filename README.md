@@ -29,6 +29,7 @@ All repositories sit side by side under `folio-pulse-project/`:
 - **ADRs**:
   - [ADR 0001 — Shared Rust Core via UniFFI + Native Kotlin/Compose](adr/0001-shared-rust-core-uniffi.md)
   - [ADR 0002 — Strictly LAN-Only Bidirectional Sync (mDNS + QR + mTLS 1.3 + HLC)](adr/0002-lan-only-mtls-sync.md)
+  - [ADR 0003 — Independent SemVer Versioning, UniFFI Provenance & GitHub Releases](adr/0003-versioning-and-releases.md)
 - **Planning & History**:
   - [Cross-Repo Roadmap](roadmap.md)
   - [Cross-Repo Changelog](CHANGELOG.md)
