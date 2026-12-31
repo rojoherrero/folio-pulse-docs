@@ -42,3 +42,13 @@ High-level cross-repo milestone changelog. Detailed code-level release notes liv
 - Refined the Folio Pulse ecosystem scope to **Bitcoin (`BTC`) only** alongside European UCITS ETFs and ETCs across `folio-pulse`, `folio-pulse-docs`, and repository metadata.
 - Removed altcoin support and CoinGecko multi-coin search while retaining **CoinGecko** (`bitcoin` → `EUR`) for live and historical `BTC/EUR` pricing.
 - Preserved full backwards compatibility in SQLite storage and LAN sync protocol `v1` (without bumping `protocol_version`): existing schema columns (such as `coingecko_id`), opt-in CoinGecko API key transfer during QR pairing, and legacy `CRYPTO` rows continue to read cleanly.
+
+## 2026-12-28 — Milestone 4: UniFFI Bridge, Android Cross-Compilation & Kotlin FFI Verification (`folio-pulse`)
+
+### Summary
+- Completed Milestone 4 in `folio-pulse` (issues `#2`, `#3`, `#4`):
+  - Added `crates/folio-pulse-uniffi` exposing the coarse-grained `FolioPulseCore` facade (portfolio snapshots, quick purchase, 1-click DCA, market refresh, strict `LanPolicy::StrictLanOnly` LAN sync, `FfiSyncEventListener` callback interface) with separated Rust test suites.
+  - Added reproducible Android cross-compilation and ELF verification pipeline (`scripts/build-android-uniffi.sh`, `scripts/verify-android-uniffi.sh`, `scripts/lib/android-toolchain.sh`) producing 16 KB-aligned `arm64-v8a` (`4.7M`) and `x86_64` (`5.2M`) `libfolio_pulse_uniffi.so` libraries (`DT_NEEDED=[libdl.so libm.so libc.so]`) and `148K` Kotlin bindings.
+  - Verified end-to-end Rust-to-Kotlin FFI execution on the host JVM (`scripts/test-kotlin-uniffi.sh`, `scripts/lib/kotlin-toolchain.sh`, `tests/kotlin/FolioPulseCoreFfiTest.kt`, `examples/seed_ffi_fixture.rs`), auto-discovering SDKMAN `kotlinc 2.5.0` with `OpenJDK 25` and `JNA 5.18.1`, checking byte-for-byte bindings parity vs Android, and compiling with `-Werror`.
+  - Caught and fixed a real UniFFI 0.33 Kotlin codegen collision (`FolioPulseError` `message` field → `detail` so generated `FolioPulseException` subclasses no longer collide with `kotlin.Throwable.message`).
+- Verified quality gates: **68 Rust tests passing**, **4/4 JVM Kotlin FFI tests passing** (zero diff vs Android bindings), **0 clippy warnings**, **86.82%** `folio-pulse-core` line coverage, **91.93%** `folio-pulse-uniffi` line coverage, **94.87%** `folio-pulse-uniffi` mutation score (`37/39` viable killed), full-crate `folio-pulse-core` mutation sweep (`867` caught, `13` timeouts, `301` missed, `166` unviable), and max non-test file **327 LOC** (≤ 350 LOC).

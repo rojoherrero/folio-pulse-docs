@@ -10,7 +10,6 @@ High-level delivery history and active milestone index across [`folio-pulse-docs
 
 | Phase | Epic | Target Repo | Sub-issues |
 |---|---|---|---|
-| **Milestone 4** | [UniFFI Bridge & Android Cross-Compilation (`folio-pulse-uniffi`)](https://github.com/rojoherrero/folio-pulse-docs/issues/1) | `folio-pulse` | [`#2`](https://github.com/rojoherrero/folio-pulse-docs/issues/2) · [`#3`](https://github.com/rojoherrero/folio-pulse-docs/issues/3) · [`#4`](https://github.com/rojoherrero/folio-pulse-docs/issues/4) |
 | **Milestone 5** | [Android Companion App MVP (`folio-pulse-android`)](https://github.com/rojoherrero/folio-pulse-docs/issues/5) | `folio-pulse-android` / Multi-Repo | [`#6`](https://github.com/rojoherrero/folio-pulse-docs/issues/6) · [`#7`](https://github.com/rojoherrero/folio-pulse-docs/issues/7) · [`#8`](https://github.com/rojoherrero/folio-pulse-docs/issues/8) · [`#9`](https://github.com/rojoherrero/folio-pulse-docs/issues/9) · [`#10`](https://github.com/rojoherrero/folio-pulse-docs/issues/10) |
 | **Icebox** | Post-MVP Ideas (Android full parity, multi-device mesh, encrypted local backups) | Multi-Repo | [`#11`](https://github.com/rojoherrero/folio-pulse-docs/issues/11) · [`#12`](https://github.com/rojoherrero/folio-pulse-docs/issues/12) · [`#13`](https://github.com/rojoherrero/folio-pulse-docs/issues/13) |
 
@@ -47,3 +46,8 @@ High-level delivery history and active milestone index across [`folio-pulse-docs
   - **Pair Device** tab with explicit **Generate Pairing QR** (120s TTL, crisp `qrcode` texture), opt-in *"Include API keys during pairing"* checkbox, **Copy Pairing URI**, and **Connect to another Desktop (Paste URI)** foldout.
   - **Devices & Status** tab with Enable/Disable toggle, editable device name, interface/port selector, paired devices list with mDNS online status, manual **Sync Now** (+ **IP…** override), two-step **Revoke**, and collapsible **Revoked Devices** with **Forget**.
 - [x] Live SQLite UI refresh via `SyncServerEvent` observer when incoming LAN sync adds new purchases or updates quotes.
+
+### Milestone 4 — UniFFI Bridge & Android Cross-Compilation (`folio-pulse-uniffi`) — **Done**
+- [x] Create `crates/folio-pulse-uniffi` crate and coarse-grained `FolioPulseCore` facade (`#2`, hard-enforcing `LanPolicy::StrictLanOnly` in production).
+- [x] Add reproducible `cargo-ndk` + workspace `uniffi-bindgen` Android build and ELF/16 KB verifier pipeline producing `arm64-v8a` & `x86_64` `.so` libraries and Kotlin bindings (`#3`).
+- [x] Verify end-to-end Rust-to-Kotlin FFI invocation on JVM (`OpenJDK 25`, `Kotlin 2.5.0`, `JNA 5.18.1`, zero-diff parity vs Android bindings, `-Werror` clean, 4/4 tests passing), fix `FolioPulseError` `message` → `detail` Kotlin collision, and pass all workspace quality gates (`#4`).
