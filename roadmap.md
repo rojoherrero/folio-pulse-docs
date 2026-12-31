@@ -10,7 +10,7 @@ High-level delivery history and active milestone index across [`folio-pulse-docs
 
 | Phase | Epic | Target Repo | Sub-issues |
 |---|---|---|---|
-| **Milestone 5** | [Android Companion App MVP (`folio-pulse-android`)](https://github.com/rojoherrero/folio-pulse-docs/issues/5) | `folio-pulse-android` / Multi-Repo | [`#6`](https://github.com/rojoherrero/folio-pulse-docs/issues/6) · [`#7`](https://github.com/rojoherrero/folio-pulse-docs/issues/7) · [`#8`](https://github.com/rojoherrero/folio-pulse-docs/issues/8) · [`#9`](https://github.com/rojoherrero/folio-pulse-docs/issues/9) · [`#10`](https://github.com/rojoherrero/folio-pulse-docs/issues/10) |
+| **Milestone 5** | [Android Companion App MVP (`folio-pulse-android`)](https://github.com/rojoherrero/folio-pulse-docs/issues/5) | `folio-pulse-android` / Multi-Repo | [`#6`](https://github.com/rojoherrero/folio-pulse-docs/issues/6) · [`#7`](https://github.com/rojoherrero/folio-pulse-docs/issues/7) · [`#8`](https://github.com/rojoherrero/folio-pulse-docs/issues/8) · [`#9`](https://github.com/rojoherrero/folio-pulse-docs/issues/9) · [`#10`](https://github.com/rojoherrero/folio-pulse-docs/issues/10) · [`#17`](https://github.com/rojoherrero/folio-pulse-docs/issues/17) |
 | **Icebox** | Post-MVP Ideas (Android full parity, multi-device mesh, encrypted local backups) | Multi-Repo | [`#11`](https://github.com/rojoherrero/folio-pulse-docs/issues/11) · [`#12`](https://github.com/rojoherrero/folio-pulse-docs/issues/12) · [`#13`](https://github.com/rojoherrero/folio-pulse-docs/issues/13) |
 
 ---
