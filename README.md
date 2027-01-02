@@ -24,7 +24,7 @@ All repositories sit side by side under `folio-pulse-project/`:
 
 - [System Architecture](architecture.md) — Multi-repo layout, Cargo workspace split, hexagonal boundaries, network separation, and UniFFI bridge.
 - [LAN-Only Bidirectional Sync Protocol (v1)](sync-protocol.md) — Discovery (mDNS), QR pairing, mTLS 1.3 security, `LanGuard` enforcement, HLC + tombstone schema evolution, wire frames, conflict resolution, and opt-in API key transfer.
-- [Android Companion App Spec](android-app.md) — Mobile UX scope (read + quick buy + 1-click DCA), screens, Android platform adapters, and offline-friendly dependencies.
+- [Android Companion App Spec](android-app.md) — Mobile UX scope (read + quick buy + 1-click DCA), screens, Android platform adapters, offline-friendly dependencies, and local Android emulator workflow.
 - [Market Data REST APIs Guide](market-data-apis.md) — Evaluation of European UCITS ETF/ETC and Bitcoin REST APIs (Eulerpool, CoinGecko, OpenFIGI, Twelve Data, EODHD).
 - **ADRs**:
   - [ADR 0001 — Shared Rust Core via UniFFI + Native Kotlin/Compose](adr/0001-shared-rust-core-uniffi.md)
