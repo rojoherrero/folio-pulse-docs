@@ -91,3 +91,76 @@ Bottom navigation bar (4 destinations, dark theme aligned with Desktop palette):
 1. **Foreground-First Sync**: On Android, LAN discovery and opportunistic auto-sync run while the app is open in the foreground on Wi-Fi. This avoids aggressive Android Doze/battery-killer issues and guarantees no hidden network activity when you're not using the app.
 2. **Instant Local Writes**: Logging a buy or 1-click DCA writes immediately to Android's local SQLite database (with a fresh UUIDv7 + HLC). If the paired Desktop is reachable on home Wi-Fi, an opportunistic sync runs right after; if you're away from home, the buy waits safely in SQLite and syncs automatically the next time both apps are open on home Wi-Fi.
 3. **Clear Sync Feedback**: Unsynced local changes display a subtle badge (e.g., `1 local change pending LAN sync`) so you always know whether Desktop has your latest mobile buys.
+
+---
+
+## Local Development & Android Emulator
+
+You can build and run `folio-pulse-android` locally on a hardware-accelerated Android Virtual Device (AVD) using the official `android` CLI—without installing Android Studio.
+
+### Prerequisites (Linux `x86_64`)
+
+- **KVM hardware acceleration**: Verify `/dev/kvm` exists and is readable/writable by your user (`ls -l /dev/kvm`).
+- **JDK 17+** (tested with OpenJDK 25).
+- **Android SDK** (e.g. `$HOME/Android/Sdk` with `platform-tools`, `build-tools`, and `platforms/android-36`).
+- **`android` CLI**: Verify with `android info`. If not installed yet:
+  ```bash
+  curl -fsSL https://dl.google.com/android/cli/latest/linux_x86_64/install.sh | bash
+  ```
+- **Native Rust libraries**: `folio-pulse-android` already bundles stripped, 16 KB-aligned `x86_64` and `arm64-v8a` `libfolio_pulse_uniffi.so` artifacts, so no Rust toolchain is required unless you modify `folio-pulse` (in which case run `./scripts/sync-uniffi-bindings.sh --build`).
+
+### 1. Point Gradle to the Android SDK
+
+Create the gitignored `local.properties` inside `folio-pulse-android/` (or export `ANDROID_HOME`):
+
+```bash
+echo "sdk.dir=$HOME/Android/Sdk" > folio-pulse-android/local.properties
+```
+
+### 2. Create an AVD (One-Time Setup)
+
+List available device profiles and create a `medium_phone` emulator (the CLI automatically downloads the Android Emulator binary and matching API 36 `x86_64` system image):
+
+```bash
+android emulator create --list-profiles
+android emulator create medium_phone
+android emulator list
+```
+
+### 3. Boot the Emulator
+
+```bash
+android emulator start medium_phone
+```
+
+The command returns once the AVD finishes booting (typically as `emulator-5554`). Confirm it is online:
+
+```bash
+"$HOME/Android/Sdk/platform-tools/adb" devices
+```
+
+> **Wayland note:** If the emulator window has rendering quirks on a Wayland desktop, launch the binary directly with `QT_QPA_PLATFORM=xcb "$HOME/Android/Sdk/emulator/emulator" -avd medium_phone`.
+
+### 4. Build, Install & Launch the Debug App
+
+```bash
+cd folio-pulse-android
+./gradlew :app:assembleDebug
+android run --apks=app/build/outputs/apk/debug/app-debug.apk --device=emulator-5554
+```
+
+### 5. Useful Day-to-Day Commands
+
+- **Watch runtime logs (UniFFI / KeyStore / crashes):**
+  ```bash
+  "$HOME/Android/Sdk/platform-tools/adb" -s emulator-5554 logcat -s AndroidRuntime:E FolioPulse:V
+  ```
+- **Inspect the live UI hierarchy or take a screenshot:**
+  ```bash
+  android layout --device=emulator-5554 --pretty
+  android screen capture --device=emulator-5554 -o /tmp/folio-pulse-screen.png
+  ```
+- **Stop the emulator:**
+  ```bash
+  android emulator stop medium_phone
+  ```
